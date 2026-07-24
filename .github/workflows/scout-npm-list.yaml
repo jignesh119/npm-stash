@@ -5,7 +5,7 @@ on:
     - cron: "1 * * * *"
 jobs:
   discover:
-    runs-on: alpine:slim
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: checkout master branch
@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           git init .
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com"
           git fetch --depth=1 origin "${DEFAULT_BRANCH}"
           git checkout -B "${DEFAULT_BRANCH}" FETCH_HEAD
       - name: run the script
