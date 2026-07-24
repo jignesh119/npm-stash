@@ -1,0 +1,25 @@
+name: Scout for fresh npm packages
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "1 * * * *"
+jobs:
+  discover:
+    runs-on: alpine:slim
+    timeout-minutes: 45
+    steps:
+      - name: checkout master branch
+        env:
+          GH_TOKEN: ${{github.token}}
+          REPOSITORY: ${{github.repository}}
+          DEFAULT_BRANCH: ${{github.event.repository.default_branch}}
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com
+          git fetch --depth=1 origin "${DEFAULT_BRANCH}"
+          git checkout -B "${DEFAULT_BRANCH}" FETCH_HEAD
+      - name: run the script
+        run: |
+          node src/index.js
+          ls
